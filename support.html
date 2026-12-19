@@ -98,7 +98,7 @@
             <h2>Requirements</h2>
             <ul>
                 <li>iPhone or iPad running iOS 26 or later, or a Mac running macOS 26 or later</li>
-                <li>A Tradier API token for live market data (a free sandbox token gives delayed data; a production token comes with a Tradier brokerage account)</li>
+                <li>A Tradier API token for live market data, from <a href="https://developer.tradier.com">developer.tradier.com</a> (a free sandbox token gives delayed data; a production token comes with a Tradier brokerage account), or your own Schwab developer app, from <a href="https://developer.schwab.com">developer.schwab.com</a> (see the FAQ)</li>
                 <li>Optional: a free Alpha Vantage API key for next-earnings dates</li>
             </ul>
         </div>
@@ -107,6 +107,7 @@
             <h2>Getting Started</h2>
             <h3>1. Add your Tradier token</h3>
             <p>Open <strong>Settings &rarr; Tradier</strong>, choose the Account type that matches your token (<strong>Sandbox</strong> or <strong>Production</strong>), and paste the token. It&rsquo;s stored only in your device&rsquo;s Keychain.</p>
+            <p>Using Schwab instead? See <strong>Reading from Schwab</strong> in the FAQ.</p>
             <h3>2. Run a scan</h3>
             <p>Tap <strong>Scan</strong>. Matches appear as each option chain is checked, ranked by bid as a percent of strike. The line under the Scan button shows the price range and minimum spread credits the scan will use. Tap a candidate to see its chart, at-the-money options, and example spreads.</p>
             <h3>3. Not ready for a token yet?</h3>
@@ -118,11 +119,17 @@
         <div class="card">
             <h2>FAQ</h2>
 
+            <h3>Reading from Schwab</h3>
+            <p>The app can read its market data from Schwab instead of Tradier, through your own Schwab developer app; Tradier stays the default. At <a href="https://developer.schwab.com">developer.schwab.com</a>, create an app with access to <strong>Market Data Production</strong> and add <strong>https://127.0.0.1</strong> to its callback URLs (Schwab approves a new app before it works, and a changed callback shows &ldquo;Modification Pending&rdquo; until Schwab processes it, usually after market hours). Then open <strong>Settings &rarr; Data Source</strong>, choose <strong>Schwab</strong>, save the app&rsquo;s <strong>App Key</strong> and <strong>App Secret</strong>, and tap <strong>Sign In to Schwab</strong>: Schwab&rsquo;s own login page opens in the app and closes by itself when you&rsquo;re done. A sign-in lasts 7 days; then tap <strong>Sign In Again</strong>. The key, secret and sign-in stay in your device&rsquo;s Keychain. The callback address is your own device: nothing answers there, and the app takes the sign-in from it before the page loads. Earnings dates still come from Alpha Vantage.</p>
+
+            <h3>It says &ldquo;Sign in to Schwab&rdquo;</h3>
+            <p>Schwab is chosen in Settings &rarr; Data Source and its 7-day sign-in has run out or hasn&rsquo;t happened yet. Tap <strong>Sign In to Schwab</strong> (or <strong>Sign In Again</strong>) there, or choose <strong>Tradier</strong>.</p>
+
             <h3>A scan says Tradier rejected the token (HTTP 401)</h3>
             <p>Check that the Account setting matches the token: sandbox tokens only work with Sandbox, and production tokens only with Production. Use the eye button in Settings to check the saved token for typos.</p>
 
             <h3>Earnings dates are blank</h3>
-            <p>Add an Alpha Vantage key in Settings. The free tier allows a limited number of requests per day, so dates can also be blank after many scans in one day.</p>
+            <p>Add an Alpha Vantage key (from <a href="https://www.alphavantage.co/support/#api-key">alphavantage.co</a>) in Settings. The free tier allows a limited number of requests per day, so dates can also be blank after many scans in one day.</p>
 
             <h3>A symbol never shows up</h3>
             <p>Share-class tickers use a slash for Tradier (for example BRK/B for BRK.B). Check the symbol&rsquo;s Tradier form in <strong>Settings &rarr; Universes &rarr; Manage Universes</strong>.</p>
@@ -135,6 +142,8 @@
 
             <h3>Can I look at other strikes than the example spread?</h3>
             <p>Yes. In a candidate&rsquo;s details, the up and down arrows beside each leg move it one strike, and <strong>Shift Both</strong> moves both legs together. The numbers and the chart&rsquo;s strike lines follow. <strong>Reset to Example</strong> goes back. Each symbol keeps its adjusted strikes for that week&rsquo;s expiration, through new scans and relaunches, until the options expire. <strong>Show All Combinations</strong> lists the return on risk for every strike pair.</p>
+            <h3>Why is a symbol missing after a stock split?</h3>
+            <p>After a split or other corporate action, contracts already open can keep listing with a different deliverable (say 97 shares instead of 100) under a new root symbol, such as FOXA1 for FOXA. Their prices don&rsquo;t compare with the standard contracts&rsquo;, so the app leaves them out. A week whose chain has only those contracts finds no at-the-money option for that symbol. Unusual strikes such as 41 or 253.75 after a split are standard contracts and are shown as usual.</p>
 
             <h3>How do I switch between different screen settings?</h3>
             <p>Save them as a <strong>settings set</strong>. At the top of Settings, tap <strong>Save Current Settings As&hellip;</strong> to save the Screen, Credit Spreads and Single Options settings and the selected universes under a name. Load a saved set from <strong>Saved Sets</strong>; each set&rsquo;s <strong>&#8943;</strong> button renames, updates, or deletes it. Sets are saved on your device only.</p>
@@ -143,25 +152,35 @@
             <p>Use the <strong>Restore Default</strong> buttons in Settings, under Screen, Credit Spreads, and Single Options. There&rsquo;s no need to delete the app. A saved settings set keeps the values it was saved with until you update it.</p>
 
             <h3>What&rsquo;s kept if I delete the app?</h3>
-            <p>On an <strong>iPhone or iPad</strong>, deleting the app erases everything it saved on that device: your universes and your edits to them, settings sets, bookmarks, adjusted strikes, and every setting. A reinstall starts from the defaults with the preloaded universes. Your <strong>Tradier token and Alpha Vantage key are kept</strong> in the Keychain and usually come back after reinstalling; tap <strong>Remove</strong> in <strong>Settings &rarr; Tradier</strong> and <strong>Settings &rarr; Alpha Vantage</strong> first if you don&rsquo;t want that. On the <strong>Mac</strong>, deleting the app keeps everything, settings included.</p>
+            <p>On an <strong>iPhone or iPad</strong>, deleting the app erases everything it saved on that device: your universes and your edits to them, settings sets, bookmarks, adjusted strikes, and every setting. A reinstall starts from the defaults with the preloaded universes. Your <strong>Tradier token and Alpha Vantage key</strong> (and any <strong>Schwab</strong> key, secret and sign-in) <strong>are kept</strong> in the Keychain and usually come back after reinstalling; tap <strong>Remove</strong> in <strong>Settings &rarr; Tradier</strong> and <strong>Settings &rarr; Alpha Vantage</strong> (and <strong>Sign Out of Schwab</strong> and Remove in <strong>Settings &rarr; Data Source</strong>) first if you don&rsquo;t want that. On the <strong>Mac</strong>, deleting the app keeps everything, settings included.</p>
 
             <h3>How do I keep a universe I&rsquo;ve edited?</h3>
             <p>Open it in <strong>Settings &rarr; Universes &rarr; Manage Universes</strong> and use <strong>Share as JSON File</strong> (on the Mac, <strong>Export JSON File&hellip;</strong> saves it to a folder). You can import that file again later, on the same device or another.</p>
 
             <h3>What are the lines and shaded bands on the chart?</h3>
-            <p>The two blue lines are the <strong>50-day</strong> and <strong>200-day moving averages</strong> of the daily close; the heavier one is the 200-day. The shaded bands are <strong>supply and demand zones</strong> found in the price history, with small circles where price has come back to a zone. Turn zones off for one symbol with the switch above the chart, or for every symbol in <strong>Settings &rarr; Charts</strong>. The <strong>timeframe</strong> buttons (M W D 1h 15m 5m 1m; a menu on an iPhone) choose monthly, weekly, daily, hourly or 15-, 5- or 1-minute candles, each with its own zones and the next larger timeframe&rsquo;s outlined.</p>
+            <p>The two blue lines are the <strong>50-day</strong> and <strong>200-day moving averages</strong> of the daily close; the heavier one is the 200-day. The shaded bands are <strong>supply and demand zones</strong> found in the price history, with small circles where price has come back to a zone. Turn zones off for one symbol with the switch above the chart, or for every symbol in <strong>Settings &rarr; Charts</strong>. The <strong>timeframe</strong> buttons (M W D 4h 1h 30m 15m 5m 1m; a menu on an iPhone) choose monthly, weekly, daily, 4-hour, hourly or 30-, 15-, 5- or 1-minute candles, each with its own zones and the next larger timeframe&rsquo;s outlined.</p>
 
             <h3>What&rsquo;s the pane of bars under the chart?</h3>
-            <p>Each candle&rsquo;s <strong>volume</strong>, in its candle&rsquo;s color. A candle still in progress when the prices were fetched (today&rsquo;s, during the session) is hatched and read &ldquo;so far&rdquo;. The <strong>Volume</strong> switch beside Weak Zones, or <strong>Settings &rarr; Charts &rarr; Show Volume</strong>, hides or shows it for every symbol. Settings sets save the choice.</p>
+            <p>Each candle&rsquo;s <strong>volume</strong>, in its candle&rsquo;s color. A candle still in progress when the prices were fetched (today&rsquo;s, during the session) is hatched and read &ldquo;so far&rdquo;. The <strong>Volume</strong> switch under the chart, or <strong>Settings &rarr; Charts &rarr; Show Volume</strong>, hides or shows it for every symbol. Settings sets save the choice.</p>
 
             <h3>The IV gauge says &ldquo;No reading&rdquo;</h3>
             <p>The reason follows it. The gauge needs options listed around 30 days out, and at least 282 days of prices (about 14 months), so recently listed stocks have none yet.</p>
 
+            <h3>How are zones found?</h3>
+            <p>By the same fixed rules on every chart. A zone is a <strong>leg-in</strong> (a candle closing beyond the one before it), a <strong>base</strong> of one to six candles each closing within the leg-in&rsquo;s range, and a <strong>leg-out</strong> that closes beyond the base and the leg-in without its wick going back through the base, confirmed by the next two candles each reaching further. Rallying out makes a demand zone (RBR, DBR), dropping out a supply zone (RBD, DBD). A zone is weak when price didn&rsquo;t leave it cleanly through twice its height, and gone once a candle closes beyond its far edge. Help&rsquo;s <strong>How Zones Are Found</strong> has every rule.</p>
+
             <h3>A zone I expected isn&rsquo;t on the chart</h3>
-            <p>The chart shows only zones price hasn&rsquo;t closed through, found back as far as <strong>Settings &rarr; Charts &rarr; Zone Search</strong> reaches (a year unless you change it, up to two). Drag the strip under the chart to scroll back, drag the prices at the left to look above or below, or check the <strong>Nearest supply</strong> and <strong>Nearest demand</strong> lines under the chart.</p>
+            <p>The chart shows only zones price hasn&rsquo;t closed through, found back as far as <strong>Settings &rarr; Charts &rarr; Zone Search</strong> reaches (a year unless you change it, up to two), and on the 4-hour and finer charts only those nearest the price (<strong>Zones per Side</strong>, under the timeframes: step it up, or to All to see every one). Drag the strip under the chart to scroll back, drag the prices at the left to look above or below, or check the <strong>Nearest supply</strong> and <strong>Nearest demand</strong> lines under the chart.</p>
 
             <h3>Why are so few stocks passing?</h3>
             <p>Outside regular market hours, option bid/ask spreads are often much wider than during the session, so fewer stocks pass the liquidity test, and the list says so. Scan during market hours for the truest quotes.</p>
+
+            <h3>What happens when the Friday is a market holiday?</h3>
+            <p>A scan looks at the next Friday at least four days out (adjustable in Settings). When that Friday is a market holiday, such as Christmas or New Year&rsquo;s Day, that week&rsquo;s options expire earlier, usually on the Thursday, and the scan uses each stock&rsquo;s last expiration that week instead. The list&rsquo;s header shows the date used.</p>
+            <h3>Can I scan further out than a week?</h3>
+            <p>Yes: raise <strong>Minimum Days to Expiration</strong> in Settings &rarr; Screen (up to 30), and the scan uses the first Friday at least that far out. The Minimum Bid % of Strike (1% by default) was set for one week of premium, so more stocks pass with more days to expiration; over 7 days, Settings and the list&rsquo;s header say so. Consider raising it.</p>
+            <h3>What does the All | Uptrend | Downtrend switch do?</h3>
+            <p>It narrows the scan&rsquo;s results by each stock&rsquo;s trend. <strong>All</strong> lists every result. <strong>Uptrend</strong> keeps the stocks whose weekly and daily charts are both rising: the close above its moving averages, the averages stacked and rising, the controlling swing low unbroken, and a steady three-month rise. <strong>Downtrend</strong> is the mirror image. The first time you choose one after a scan, each result&rsquo;s chart history is read (the line under the switch shows the progress). It also narrows the spread lists, Charts, and the symbols you copy, share or save; looked-up symbols are always shown. The trend reads the price history; it isn&rsquo;t a forecast, so check each chart yourself.</p>
 
             <h3>Can I see every symbol&rsquo;s chart at once?</h3>
             <p>Yes. <strong>Charts</strong> in the toolbar (in the <strong>&middot;&middot;&middot;</strong> menu on an iPhone) shows a small 90-day daily chart for every result and looked-up symbol, four to a page, with its zones and a dashed line at the at-the-money strike. The <strong>Weekly | Daily</strong> switch at the top changes every chart at once. Swipe or use the arrows to change pages; tap a chart to open that candidate.</p>

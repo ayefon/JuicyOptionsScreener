@@ -83,7 +83,7 @@
         <div class="card">
             <h2>What Stays on Your Device</h2>
             <ul>
-                <li>Your Tradier API token and optional Alpha Vantage API key are stored in your device&rsquo;s Keychain, on that device only (not synced).</li>
+                <li>Your Tradier API token, the Schwab App Key, App Secret and sign-in if you use Schwab, and your optional Alpha Vantage API key are stored in your device&rsquo;s Keychain, on that device only (not synced).</li>
                 <li>Your settings, bookmarks, and custom symbol universes are stored on your device only.</li>
                 <li>Scan results are kept in memory and are gone when the app quits.</li>
             </ul>
@@ -95,9 +95,10 @@
             <p>To show market data, the app sends requests directly from your device, with no server in between, to:</p>
             <ul>
                 <li><strong>Tradier</strong>, for stock quotes, option chains, price history, and whether the market is open, using your token.</li>
+                <li><strong>Schwab</strong>, instead of Tradier, only if you choose it in Settings &rarr; Data Source: the same requests, using your own Schwab developer app. Its sign-in is Schwab&rsquo;s own page, shown in the app; nothing passes through any other server.</li>
                 <li><strong>Alpha Vantage</strong>, only if you add a key, for its earnings calendar.</li>
             </ul>
-            <p>Those requests contain the stock symbols being looked up and your credentials, and are governed by Tradier&rsquo;s and Alpha Vantage&rsquo;s own privacy policies. The app only reads market data; it does not place trades or access account balances or positions.</p>
+            <p>Those requests contain the stock symbols being looked up and your credentials, and are governed by Tradier&rsquo;s, Schwab&rsquo;s and Alpha Vantage&rsquo;s own privacy policies. The app only reads market data; it does not place trades or access account balances or positions.</p>
         </div>
 
         <div class="card">
